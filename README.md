@@ -7,4 +7,4 @@ Only binary releases for 64-bit Windows are available.
 
 This launcher does not provide a legitimate registered copy of Minecraft.
 
-Not associated with Mojang or Microsoft.
+Not associated with or approved by Mojang or Microsoft.

@@ -9,11 +9,19 @@
     <button onclick="downloadJozoLauncher()">Download JozoLauncher</button>
     <script>
       function downloadJozoLauncher() {
-        const link = document.createElement("a");
-        link.href = "https://github.com/arrtixx/jozolauncher/releases/latest";
-        link.download = "JozoLauncher.exe";
+        const repo = "arrtixx/jozolauncher";
 
-        link.click();
+        const response = await fetch(
+          `https://api.github.com/repos/${repo}/releases/latest`
+        );
+
+        const release = await response.json();
+
+        if (release.assets.length > 0) {
+            window.location.href = release.assets[0].browser_download_url;
+        } else {
+            alert("No downloadable release assets found.");
+        }
       }
     </script>
   </body>
